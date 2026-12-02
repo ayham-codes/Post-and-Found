@@ -1,0 +1,19 @@
+flowchart LR
+  subgraph Client["Client device"]
+    B["Web browser<br/>(desktop or mobile)<br/>SPA: index.html, app.js"]
+  end
+  subgraph Server["Application host (single machine, no GPU)"]
+    U["Uvicorn ASGI server<br/>port 8000"]
+    F["FastAPI app<br/>REST API + static frontend"]
+    AI["AI modules (in-process)<br/>Predictor · Scheduler · Planner<br/>Content Studio · Guardrails"]
+    M[("engagement_model.joblib")]
+    D[("SQLite<br/>marketmind.db")]
+    U --> F --> AI
+    AI --> M
+    F --> D
+  end
+  subgraph Ext["External (optional)"]
+    C["Anthropic Claude API<br/>HTTPS"]
+  end
+  B -- "HTTPS / JSON + Bearer token" --> U
+  AI -- "Messages API (if key set)" --> C

@@ -1,0 +1,27 @@
+sequenceDiagram
+  actor O as Business owner
+  participant UI as Web app
+  participant API as FastAPI
+  participant CS as Content Studio
+  participant LLM as Claude API
+  participant GR as Guardrails
+  participant SC as Scheduler + Predictor
+  participant DB as SQLite
+  O->>UI: Fill brief (platform, format, objective, topic)
+  UI->>API: POST /api/content/generate (bearer token)
+  API->>DB: Load brand & verify ownership
+  API->>CS: generate(brand, request)
+  alt LLM credentials available
+    CS->>LLM: system prompt + brief, JSON schema
+    LLM-->>CS: caption_en, caption_ar, hashtags, CTA, image idea
+  else no key / error / refusal
+    CS->>CS: bilingual template fallback
+  end
+  CS-->>API: draft
+  API->>GR: check(draft)
+  GR-->>API: flags[]
+  API->>SC: best_slots(type, objective, month)
+  SC-->>API: top-3 slots with probabilities
+  API->>DB: INSERT content (status = draft)
+  API-->>UI: draft + flags + slots
+  UI-->>O: Show post, warnings and best times

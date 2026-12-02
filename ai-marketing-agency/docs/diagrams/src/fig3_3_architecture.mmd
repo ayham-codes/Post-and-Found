@@ -1,0 +1,30 @@
+flowchart TB
+  subgraph Client["Presentation tier — Browser"]
+    SPA[Single-page web app<br/>HTML / CSS / vanilla JS<br/>Arabic RTL support]
+  end
+  subgraph Server["Application tier — FastAPI (Python)"]
+    API[REST API layer<br/>routing, validation - Pydantic]
+    AUTH[Auth & access control<br/>PBKDF2 + bearer sessions]
+    subgraph AI["AI layer"]
+      CSt[Content Studio]
+      GRd[Guardrails]
+      EPr[Engagement Predictor]
+      SCh[Smart Scheduler]
+      CPl[Campaign Planner]
+    end
+    DAL[Data access layer]
+  end
+  subgraph Data["Data tier"]
+    DB[(SQLite database)]
+    MDL[(Trained model file<br/>engagement_model.joblib)]
+  end
+  EXT[(Anthropic Claude API)]
+  SPA <-->|HTTPS / JSON| API
+  API --> AUTH
+  API --> CSt & EPr & SCh & CPl
+  CSt --> GRd
+  CPl --> CSt & SCh
+  SCh --> EPr
+  EPr --> MDL
+  CSt <-->|optional| EXT
+  API --> DAL --> DB

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>MarketMind — Poster</title>
+<style>
+  @page { size: A3; margin: 0; }
+  * { box-sizing: border-box; }
+  body { margin: 0; width: 297mm; height: 420mm; font-family: Calibri, "Carlito", Arial, sans-serif; color: #33415C; background: #fff; }
+  header { background: #1B2A41; color: #fff; padding: 16mm 16mm 12mm; }
+  header .badge { display: inline-block; width: 16mm; height: 16mm; border-radius: 50%; background: #E07A2F; color: #fff; font-weight: 700; font-size: 18pt; line-height: 16mm; text-align: center; vertical-align: middle; margin-right: 5mm; }
+  header h1 { display: inline-block; vertical-align: middle; font-family: Cambria, "Caladea", Georgia, serif; font-size: 46pt; margin: 0; }
+  header p.sub { font-size: 17pt; color: #F2B880; margin: 5mm 0 2mm; }
+  header p.meta { font-size: 11.5pt; color: #C9D2DF; margin: 0; }
+  main { padding: 9mm 16mm 0; display: grid; grid-template-columns: 1fr 1fr; gap: 7mm 9mm; }
+  section h2 { font-family: Cambria, "Caladea", Georgia, serif; color: #1B2A41; font-size: 18pt; margin: 0 0 3mm; }
+  section h2 .n { display: inline-block; width: 9mm; height: 9mm; border-radius: 50%; background: #1F7A6D; color: #fff; font-size: 12pt; text-align: center; line-height: 9mm; margin-right: 3mm; font-family: Calibri, "Carlito", Arial, sans-serif; vertical-align: 1mm; }
+  p, li { font-size: 12pt; line-height: 1.38; margin: 0 0 2mm; }
+  ul { margin: 0; padding-left: 5mm; }
+  .wide { grid-column: 1 / span 2; }
+  .flow { display: flex; justify-content: space-between; gap: 3mm; }
+  .step { flex: 1; text-align: center; }
+  .step .c { width: 13mm; height: 13mm; border-radius: 50%; margin: 0 auto 2mm; color: #fff; font-weight: 700; font-size: 14pt; line-height: 13mm; }
+  .step b { display: block; font-size: 12pt; color: #1B2A41; }
+  .step span { font-size: 10.5pt; }
+  .stats { display: flex; gap: 6mm; margin: 2mm 0 3mm; }
+  .stat b { display: block; font-family: Cambria, "Caladea", Georgia, serif; font-size: 30pt; line-height: 1; }
+  .stat span { font-size: 10.5pt; }
+  img { width: 100%; border-radius: 2mm; display: block; }
+  .cap { font-size: 9.5pt; color: #7A8CA5; font-style: italic; margin-top: 1.5mm; }
+  .card { background: #F1F4F8; border-radius: 3mm; padding: 4mm 5mm; }
+  table { border-collapse: collapse; width: 100%; font-size: 10.5pt; }
+  th, td { border: 1px solid #D5DCE6; padding: 1.4mm 2mm; text-align: left; }
+  th { background: #F1F4F8; }
+  footer { position: absolute; bottom: 0; left: 0; width: 297mm; padding: 5mm 16mm; font-size: 10pt; color: #7A8CA5; border-top: 1px solid #D5DCE6; }
+  [dir=rtl] { font-family: Arial, sans-serif; }
+</style>
+</head>
+<body>
+<header>
+  <span class="badge">AI</span><h1>MarketMind</h1>
+  <p class="sub">An AI-powered virtual marketing agency for Egyptian small and medium enterprises</p>
+  <p class="meta">[Student names] · Supervisor: [Supervisor Name] · Faculty of [Faculty Name], [University Name] · Graduation Project 1 · December 2026</p>
+</header>
+<main>
+  <section>
+    <h2><span class="n">1</span>Problem</h2>
+    <p>Egyptian SMEs depend on Facebook and Instagram but cannot afford a marketing agency. Owners write posts alone, often in one language, publish at random times, boost posts without evidence and sometimes use misleading claims. AI writing tools are English-first and stop at text.</p>
+  </section>
+  <section>
+    <h2><span class="n">2</span>Objectives</h2>
+    <ul>
+      <li>Bilingual Arabic/English posts in the brand's voice in seconds</li>
+      <li>Predict engagement and explain how to improve a post</li>
+      <li>Turn a goal into a multi-week calendar with boost budget</li>
+      <li>Block risky claims in both languages; human approval always</li>
+    </ul>
+  </section>
+  <section class="wide">
+    <h2><span class="n">3</span>Solution: one workflow from brief to measured result</h2>
+    <div class="flow">
+      <div class="step"><div class="c" style="background:#E07A2F">1</div><b>Brand profile</b><span>describe once</span></div>
+      <div class="step"><div class="c" style="background:#1F7A6D">2</div><b>Content Studio</b><span>Claude, JSON schema, offline fallback</span></div>
+      <div class="step"><div class="c" style="background:#C8553D">3</div><b>Guardrails</b><span>AR + EN claim checks</span></div>
+      <div class="step"><div class="c" style="background:#1F7A6D">4</div><b>Predictor</b><span>probability + tips</span></div>
+      <div class="step"><div class="c" style="background:#E07A2F">5</div><b>Planner</b><span>calendar + budget</span></div>
+      <div class="step"><div class="c" style="background:#1F7A6D">6</div><b>Dashboard</b><span>predicted vs. actual</span></div>
+    </div>
+  </section>
+  <section>
+    <h2><span class="n">4</span>AI method</h2>
+    <p><b>Data:</b> 499 real brand posts (UCI Facebook Metrics, CC BY 4.0). <b>Target:</b> engagement rate = interactions ÷ reach ≥ training median. <b>Models:</b> baseline, logistic regression, random forest, gradient boosting; 5×3 repeated CV; untouched 20% test set.</p>
+    <div class="stats">
+      <div class="stat"><b style="color:#E07A2F">0.86</b><span>test ROC-AUC<br>(baseline 0.50)</span></div>
+      <div class="stat"><b style="color:#1F7A6D">0.75</b><span>test F1<br>accuracy 0.76</span></div>
+      <div class="stat"><b style="color:#C8553D">0.66→0.86</b><span>CV ROC-AUC: raw count<br>vs. rate target</span></div>
+    </div>
+    <img src="../../ml/reports/figures/feature_importance.png" alt="Feature importance">
+    <div class="cap">Content category and post type dominate; posting hour adds nothing measurable.</div>
+  </section>
+  <section>
+    <h2><span class="n">5</span>The MVP</h2>
+    <img src="../screenshots/04_predictor.png" alt="Engagement Predictor screenshot">
+    <div class="cap">Engagement Predictor: Link post, Wed 09:00 → 31%; tip “publish as a Photo post” → 97%.</div>
+    <div class="card" style="margin-top:3mm">
+      <p style="margin:0">Example Arabic caption (template mode): <span dir="rtl">اكتشف منتجنا الجديد في Sweet Corner Bakery. جودة تقدر تشوفها بنفسك.</span></p>
+    </div>
+  </section>
+  <section>
+    <h2><span class="n">6</span>Testing &amp; performance</h2>
+    <table>
+      <tr><th>Check</th><th>Result</th></tr>
+      <tr><td>Automated tests (FR-01 – FR-15 + AI units)</td><td>19 / 19 pass</td></tr>
+      <tr><td>Prediction latency p50 / p95</td><td>8 ms / 12 ms</td></tr>
+      <tr><td>12-post campaign, offline (p95)</td><td>81 ms</td></tr>
+      <tr><td>Content checks, 30 briefs (template)</td><td>100% bilingual &amp; guardrail-clean</td></tr>
+      <tr><td>Approval with high-severity flag</td><td>Blocked (HTTP 409)</td></tr>
+    </table>
+  </section>
+  <section>
+    <h2><span class="n">7</span>Limits &amp; future work</h2>
+    <ul>
+      <li>Model trained on one brand's 2014 Facebook data — retrain on logged Egyptian results</li>
+      <li>Claude's Arabic quality and usability (SUS) still to be measured</li>
+      <li>Rule-based guardrails — add an independent test set and an LLM classifier</li>
+      <li>Next: Meta API publishing, content-aware prediction</li>
+    </ul>
+  </section>
+</main>
+<footer>Stack: FastAPI · SQLite · scikit-learn · Anthropic Claude API · vanilla JS (RTL) &nbsp;|&nbsp; Responsible AI: human approval, guardrails, disclaimers, model card, no customer personal data</footer>
+</body>
+</html>

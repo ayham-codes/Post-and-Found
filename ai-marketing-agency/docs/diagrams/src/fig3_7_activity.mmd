@@ -1,0 +1,15 @@
+flowchart TB
+  subgraph Review["A · Generation and review loop"]
+    direction LR
+    S((Start)) --> A[Request post<br/>or campaign] --> B[AI generates<br/>draft] --> C[Guardrails<br/>check] --> D{High-severity<br/>flag?}
+    D -- yes --> E[Approval blocked,<br/>warning shown] --> F[Owner edits<br/>caption] --> C
+    D -- no --> G{Owner<br/>decision}
+    G -- edit --> F
+    G -- reject --> R[Status =<br/>rejected] --> X1((End))
+    G -- approve --> H[Status =<br/>approved]
+  end
+  subgraph Publish["B · Scheduling, publishing and feedback (continues from Approved)"]
+    direction LR
+    I[Choose slot;<br/>predictor recalculates] --> J[Status =<br/>scheduled] --> K[Owner publishes<br/>on platform] --> L[Log real reach<br/>and interactions] --> M[Dashboard:<br/>predicted vs actual] --> X2((End))
+  end
+  Review ==> Publish

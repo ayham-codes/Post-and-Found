@@ -1,0 +1,25 @@
+flowchart LR
+  Owner([Business Owner])
+  Admin([Administrator])
+  subgraph MarketMind
+    UC1((Register / Log in))
+    UC2((Manage brand profile))
+    UC3((Generate bilingual post))
+    UC4((Predict engagement))
+    UC5((Get best posting slots))
+    UC6((Plan campaign))
+    UC7((Review, edit & approve content))
+    UC8((Schedule post))
+    UC9((Log results & view dashboard))
+    UC10((Manage users))
+    UC11((View stats, audit log & model card))
+    UCG((Run guardrail checks))
+  end
+  Owner --- UC1 & UC2 & UC3 & UC4 & UC5 & UC6 & UC7 & UC8 & UC9
+  Admin --- UC1 & UC10 & UC11
+  UC3 -. include .-> UCG
+  UC7 -. include .-> UCG
+  UC6 -. include .-> UC3
+  UC6 -. include .-> UC5
+  UC8 -. include .-> UC4
+  UC3 -. include .-> UC5

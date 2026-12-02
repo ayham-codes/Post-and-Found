@@ -1,0 +1,24 @@
+sequenceDiagram
+  actor O as Business owner
+  participant API as FastAPI
+  participant CP as Campaign Planner
+  participant SC as Smart Scheduler
+  participant EP as Engagement Predictor
+  participant CS as Content Studio
+  participant DB as SQLite
+  O->>API: POST /api/campaigns (objective, weeks, posts/week, budget, focus)
+  API->>CP: plan(...)
+  CP->>CP: content mix by objective + format rotation + boost selection
+  CP->>SC: slots_for_campaign(...)
+  loop for every planned post
+    SC->>EP: predict_many(all free day x hour candidates)
+    EP-->>SC: probabilities
+    SC->>SC: pick best slot (one post per day)
+  end
+  loop for every slot
+    CP->>CS: generate(brand, pillar topic)
+    CS-->>CP: bilingual caption + guardrail flags
+  end
+  CP-->>API: calendar + summary + budget split
+  API->>DB: INSERT campaign + N draft contents
+  API-->>O: Content calendar

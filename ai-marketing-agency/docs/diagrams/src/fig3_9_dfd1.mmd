@@ -1,0 +1,21 @@
+flowchart LR
+  O[/Owner/] -->|credentials| P1((1.0 Authenticate))
+  P1 <--> D1[(D1 Users & Sessions)]
+  O -->|brand details| P2((2.0 Manage Brand))
+  P2 <--> D2[(D2 Brands)]
+  O -->|brief| P3((3.0 Generate Content))
+  D2 -->|brand voice| P3
+  P3 <-->|prompt / JSON| L[/Claude API/]
+  P3 -->|draft| P4((4.0 Check Guardrails))
+  P4 -->|draft + flags| D3[(D3 Contents)]
+  O -->|post parameters| P5((5.0 Predict & Schedule))
+  M[(D4 Trained Model)] --> P5
+  P5 -->|probability, slots| D3
+  O -->|campaign settings| P6((6.0 Plan Campaign))
+  P6 --> P3
+  P6 --> P5
+  P6 --> D5[(D5 Campaigns)]
+  O -->|real results| P7((7.0 Track Performance))
+  P7 <--> D6[(D6 Performance)]
+  D3 --> P7
+  P7 -->|KPIs| O

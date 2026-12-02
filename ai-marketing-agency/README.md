@@ -72,3 +72,30 @@ python ml/eval_content.py               # content checks + guardrail precision/r
 
 ## Dataset
 UCI "Facebook metrics" (Moro, Rita & Vala, 2016), 500 real brand posts, CC BY 4.0 — see `ml/data/DATA_SOURCE.md`.
+
+## Graduation deliverables (`docs/deliverables/`)
+| # | Deliverable | File(s) |
+|---|---|---|
+| 1 | Project Charter + Risk/Ethics + Gantt | `01_Project_Charter_Risk_Ethics_Gantt.docx/.pdf` |
+| 2 | Phase 1 Report | `02_Phase1_Report.docx/.pdf` |
+| 3 | Literature Survey | `03_Literature_Survey.docx/.pdf` |
+| 4 | System Analysis & Architecture Pack | `04_System_Analysis_Architecture_Pack.docx/.pdf` |
+| 5 | AI Design Dossier | `05_AI_Design_Dossier.docx/.pdf` |
+| 6 | Methodology & Implementation | `06_Methodology_Implementation.docx/.pdf` |
+| 7 | MVP (code in this folder + package doc) | `07_MVP_Package.docx/.pdf`, `docs/screenshots/`, `ml/reports/` |
+| 8 | Risk/Change Log + Weekly Logs + Gantt | `08_Risk_Change_Log_Weekly_Logs_Gantt.docx/.pdf` |
+| 9 | Final Thesis | `09_Final_Thesis.docx/.pdf` |
+| 10 | User/Admin Manual | `10_User_Admin_Manual.docx/.pdf` |
+| 11 | Pitch Deck (11 slides) | `11_Pitch_Deck.pptx/.pdf` |
+| 12 | Poster / One-pager (A3) | `12_Poster_A3.pdf/.png` |
+| 13 | Defense script, demo plan, Q&A | `13_Defense_Script_QA.docx/.pdf` |
+
+Sources are in `docs/src/` (markup) and rebuilt with:
+```bash
+python scripts/make_gantt.py
+python scripts/build_docs.py                    # all .docx + .pdf (needs LibreOffice for PDF/TOC)
+NODE_PATH=<node_modules with pptxgenjs> node scripts/make_pitch_deck.js
+node scripts/make_poster.js                     # needs Playwright
+```
+Placeholders such as `[Student Name]`, `[Supervisor Name]`, `[University Name]` and highlighted
+`[TO COMPLETE]` notes must be filled in by the team before submission.

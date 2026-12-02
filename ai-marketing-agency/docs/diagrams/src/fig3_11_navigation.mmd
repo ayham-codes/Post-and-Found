@@ -1,0 +1,14 @@
+flowchart LR
+  L[Login / Register] --> R{Role}
+  R -- owner --> D[Dashboard]
+  R -- admin --> AP[Admin Panel]
+  D <--> CS[Content Studio]
+  D <--> EP[Engagement Predictor]
+  D <--> CP[Campaign Planner]
+  D <--> LB[Content Library]
+  D <--> BR[Brand Profiles]
+  CS -->|Edit in library| LB
+  CP -->|drafts saved| LB
+  LB -->|Edit / Approve / Schedule / Log results| LB
+  BR -->|first brand created| CS
+  AP --> AU[Users] & AS[Stats] & AM[Model card] & AL[Audit log]

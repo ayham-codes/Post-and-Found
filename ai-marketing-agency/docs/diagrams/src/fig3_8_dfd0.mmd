@@ -1,0 +1,7 @@
+flowchart TB
+  O[/Business Owner/] -- brand data, briefs, edits, results --> P0((0<br/>MarketMind<br/>System))
+  P0 -- drafts, predictions, calendars, KPIs --> O
+  A[/Administrator/] -- account actions --> P0
+  P0 -- stats, audit log, model card --> A
+  P0 -- prompt --> L[/Claude API/]
+  L -- generated JSON --> P0

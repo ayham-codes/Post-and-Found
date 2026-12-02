@@ -1,0 +1,21 @@
+flowchart TB
+  subgraph Offline["1 · Offline training (ml/train_engagement.py)"]
+    direction LR
+    A[(UCI Facebook Metrics<br/>500 posts)] --> B[Clean<br/>499 posts]
+    B --> C[Target: engagement rate<br/>= interactions / reach<br/>high if >= train median]
+    C --> D[80/20 stratified split]
+    D --> E[6 pre-publication features]
+    E --> F[Compare 4 models<br/>repeated 5-fold CV]
+    F --> G[Select by ROC-AUC<br/>test-set evaluation]
+    G --> H[(engagement_model<br/>.joblib)]
+  end
+  subgraph Online["2 · Online inference inside FastAPI"]
+    direction LR
+    M[Brand + brief] --> N[Content Studio<br/>Claude + JSON schema]
+    N --> O[Guardrails]
+    I[Engagement Predictor<br/>loads .joblib] --> J[Counterfactual tips]
+    I --> K[Smart Scheduler]
+    K --> L[Campaign Planner]
+    O --> L
+  end
+  Offline ==> Online

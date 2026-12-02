@@ -1,0 +1,41 @@
+classDiagram
+  class User{+id: int
+    +email: str
+    +full_name: str
+    +role: owner|admin
+    +is_active: bool}
+  class Brand{+id: int
+    +name, industry, description
+    +target_audience, tone
+    +languages, location
+    +monthly_budget_egp}
+  class Campaign{+id: int
+    +objective
+    +start_date, weeks
+    +posts_per_week, budget_egp
+    +plan_json}
+  class Content{+id: int
+    +platform, post_type, objective
+    +caption_en, caption_ar, hashtags
+    +generator, guardrail_flags
+    +status, scheduled_at, paid
+    +predicted_high_prob}
+  class Performance{+reach, likes
+    +comments, shares}
+  class ContentStudio{+generate(brand, request) dict}
+  class Guardrails{+check(en, ar, tags, platform, langs) list}
+  class EngagementPredictor{+predict(type, objective, month, weekday, hour, paid) dict
+    +predict_many(rows) list}
+  class SmartScheduler{+best_slots(...) list
+    +slots_for_campaign(...) list}
+  class CampaignPlanner{+plan(brand, ...) dict}
+  User "1" --> "*" Brand
+  Brand "1" --> "*" Campaign
+  Brand "1" --> "*" Content
+  Campaign "0..1" --> "*" Content
+  Content "1" --> "*" Performance
+  CampaignPlanner ..> ContentStudio
+  CampaignPlanner ..> SmartScheduler
+  CampaignPlanner ..> Guardrails
+  SmartScheduler ..> EngagementPredictor
+  ContentStudio ..> Content : creates

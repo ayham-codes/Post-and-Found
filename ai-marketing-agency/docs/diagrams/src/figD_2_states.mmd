@@ -1,0 +1,11 @@
+stateDiagram-v2
+  [*] --> draft: generated / planned
+  draft --> draft: edit (guardrails re-run)
+  draft --> approved: approve (no high-severity flag)
+  draft --> rejected: reject
+  draft --> scheduled: set date/time (prediction recomputed)
+  approved --> scheduled: set date/time
+  scheduled --> published: owner publishes manually
+  published --> published: log results
+  rejected --> draft: reopen as draft
+  published --> [*]

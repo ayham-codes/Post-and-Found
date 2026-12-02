@@ -1,0 +1,65 @@
+erDiagram
+  direction LR
+  USERS ||--o{ SESSIONS : has
+  USERS ||--o{ BRANDS : owns
+  USERS ||--o{ AUDIT_LOG : performs
+  BRANDS ||--o{ CAMPAIGNS : runs
+  BRANDS ||--o{ CONTENTS : has
+  CAMPAIGNS |o--o{ CONTENTS : groups
+  CONTENTS ||--o{ PERFORMANCE : measured_by
+  USERS { int id PK
+    text email UK
+    text full_name
+    text password_hash
+    text role
+    int is_active
+    text created_at }
+  SESSIONS { text token PK
+    int user_id FK
+    text expires_at }
+  BRANDS { int id PK
+    int user_id FK
+    text name
+    text industry
+    text description
+    text target_audience
+    text tone
+    text languages
+    text location
+    real monthly_budget_egp }
+  CAMPAIGNS { int id PK
+    int brand_id FK
+    text name
+    text objective
+    text start_date
+    int weeks
+    int posts_per_week
+    real budget_egp
+    text plan_json }
+  CONTENTS { int id PK
+    int brand_id FK
+    int campaign_id FK
+    text platform
+    text objective
+    text post_type
+    text topic
+    text caption_en
+    text caption_ar
+    text hashtags
+    text generator
+    text guardrail_flags
+    text status
+    text scheduled_at
+    int paid
+    real predicted_high_prob }
+  PERFORMANCE { int id PK
+    int content_id FK
+    int reach
+    int likes
+    int comments
+    int shares }
+  AUDIT_LOG { int id PK
+    int user_id FK
+    text action
+    text detail
+    text created_at }

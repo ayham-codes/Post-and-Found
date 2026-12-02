@@ -1,0 +1,7 @@
+flowchart TB
+  Owner([SME Business Owner]) <-->|brand data, briefs, approvals / drafts, predictions, plans| MM[["MarketMind System"]]
+  Admin([Platform Administrator]) <-->|user management / stats, audit log, model card| MM
+  MM <-->|structured prompt / JSON post| LLM[(Anthropic Claude API<br/>external LLM service)]
+  Owner -.manually publishes approved posts.-> SM[(Social media platforms<br/>Facebook, Instagram)]
+  SM -.reach & interaction numbers.-> Owner
+  DS[(UCI Facebook Metrics dataset)] -->|offline training| MM
