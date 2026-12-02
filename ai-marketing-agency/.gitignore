@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+backend/marketmind.db
+.venv/
+.pytest_cache/
+node_modules/

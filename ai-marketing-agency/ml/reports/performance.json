@@ -1,0 +1,44 @@
+{
+  "POST /api/auth/login": {
+    "n": 30,
+    "mean_ms": 46.65,
+    "p50_ms": 46.73,
+    "p95_ms": 53.91,
+    "max_ms": 55.92
+  },
+  "POST /api/predict": {
+    "n": 100,
+    "mean_ms": 20.07,
+    "p50_ms": 8.32,
+    "p95_ms": 11.74,
+    "max_ms": 1115.27
+  },
+  "POST /api/schedule/best-slots": {
+    "n": 100,
+    "mean_ms": 9.12,
+    "p50_ms": 9.18,
+    "p95_ms": 11.59,
+    "max_ms": 15.6
+  },
+  "POST /api/content/generate (template)": {
+    "n": 50,
+    "mean_ms": 11.96,
+    "p50_ms": 12.06,
+    "p95_ms": 14.36,
+    "max_ms": 21.14
+  },
+  "GET /api/brands/{id}/dashboard": {
+    "n": 100,
+    "mean_ms": 3.23,
+    "p50_ms": 3.15,
+    "p95_ms": 4.1,
+    "max_ms": 4.71
+  },
+  "POST /api/campaigns (4 weeks x 3 posts)": {
+    "n": 10,
+    "mean_ms": 76.0,
+    "p50_ms": 78.65,
+    "p95_ms": 81.38,
+    "max_ms": 87.27
+  }
+}

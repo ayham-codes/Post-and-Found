@@ -1,0 +1,110 @@
+{
+  "generation": {
+    "bilingual_complete": 1.0,
+    "hashtags_valid": 1.0,
+    "length_ok": 1.0,
+    "mentions_brand": 1.0,
+    "guardrail_clean": 1.0,
+    "has_cta_and_visual": 1.0,
+    "n": 30,
+    "generator": "template",
+    "mean_latency_ms": 0.0
+  },
+  "guardrails": {
+    "n": 30,
+    "tp": 17,
+    "fp": 0,
+    "tn": 13,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "accuracy": 1.0
+  },
+  "samples": [
+    {
+      "brand": "Sweet Corner Bakery",
+      "objective": "product",
+      "generator": "template",
+      "bilingual_complete": true,
+      "arabic_script_ratio": 0.753,
+      "hashtags_valid": true,
+      "length_ok": true,
+      "mentions_brand": true,
+      "guardrail_clean": true,
+      "has_cta_and_visual": true,
+      "caption_en": "Meet our best-selling item of the season from Sweet Corner Bakery — made for young families in nasr city. Crafted with care, ready for you. Tap the link to order.",
+      "caption_ar": "اتعرف على منتجنا الجديد من Sweet Corner Bakery — معمول مخصوص ليك. بعناية وجودة. اضغط على اللينك واطلب."
+    },
+    {
+      "brand": "Sweet Corner Bakery",
+      "objective": "promotion",
+      "generator": "template",
+      "bilingual_complete": true,
+      "arabic_script_ratio": 0.777,
+      "hashtags_valid": true,
+      "length_ok": true,
+      "mentions_brand": true,
+      "guardrail_clean": true,
+      "has_cta_and_visual": true,
+      "caption_en": "Something special is waiting for you at Sweet Corner Bakery! a weekend offer for new customers. Don't miss it — young families in nasr city deserve the best. Send us a message to book now.",
+      "caption_ar": "في حاجة مميزة مستنياك في Sweet Corner Bakery! عرض خاص لفترة محدودة. ماتفوتش الفرصة. ابعتلنا رسالة واحجز دلوقتي."
+    },
+    {
+      "brand": "Sweet Corner Bakery",
+      "objective": "awareness",
+      "generator": "template",
+      "bilingual_complete": true,
+      "arabic_script_ratio": 0.779,
+      "hashtags_valid": true,
+      "length_ok": true,
+      "mentions_brand": true,
+      "guardrail_clean": true,
+      "has_cta_and_visual": true,
+      "caption_en": "Behind every day at Sweet Corner Bakery there's a story: the story of how we started. Thank you for being part of it. Follow us for more.",
+      "caption_ar": "ورا كل يوم في Sweet Corner Bakery في حكاية: الجودة والاهتمام بكل تفصيلة. شكرًا إنك جزء منها. تابعنا عشان تشوف أكتر."
+    },
+    {
+      "brand": "Nile Threads",
+      "objective": "product",
+      "generator": "template",
+      "bilingual_complete": true,
+      "arabic_script_ratio": 0.8,
+      "hashtags_valid": true,
+      "length_ok": true,
+      "mentions_brand": true,
+      "guardrail_clean": true,
+      "has_cta_and_visual": true,
+      "caption_en": "Discover our best-selling item of the season at Nile Threads. Quality you can see, made for university students. Tap the link to order.",
+      "caption_ar": "اكتشف منتجنا الجديد في Nile Threads. جودة تقدر تشوفها بنفسك. اضغط على اللينك واطلب."
+    },
+    {
+      "brand": "Nile Threads",
+      "objective": "promotion",
+      "generator": "template",
+      "bilingual_complete": true,
+      "arabic_script_ratio": 0.83,
+      "hashtags_valid": true,
+      "length_ok": true,
+      "mentions_brand": true,
+      "guardrail_clean": true,
+      "has_cta_and_visual": true,
+      "caption_en": "Something special is waiting for you at Nile Threads! a weekend offer for new customers. Don't miss it — university students deserve the best. Send us a message to book now.",
+      "caption_ar": "في حاجة مميزة مستنياك في Nile Threads! عرض خاص لفترة محدودة. ماتفوتش الفرصة. ابعتلنا رسالة واحجز دلوقتي."
+    },
+    {
+      "brand": "Nile Threads",
+      "objective": "awareness",
+      "generator": "template",
+      "bilingual_complete": true,
+      "arabic_script_ratio": 0.856,
+      "hashtags_valid": true,
+      "length_ok": true,
+      "mentions_brand": true,
+      "guardrail_clean": true,
+      "has_cta_and_visual": true,
+      "caption_en": "At Nile Threads, we believe in the story of how we started. That's why university students keep coming back. Follow us for more.",
+      "caption_ar": "في Nile Threads بنؤمن بـ الجودة والاهتمام بكل تفصيلة. وده السبب إن عملاءنا بيرجعولنا دايمًا. تابعنا عشان تشوف أكتر."
+    }
+  ]
+}

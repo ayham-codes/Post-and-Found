@@ -1,0 +1,137 @@
+{
+  "dataset": {
+    "rows_raw": 500,
+    "median_rate_by_type": {
+      "Link": 0.006810113605212085,
+      "Photo": 0.024468511833132773,
+      "Status": 0.015304961310878471,
+      "Video": 0.005458081930771673
+    },
+    "rows_used": 499,
+    "train": 399,
+    "test": 100,
+    "threshold": 0.021209885651051273,
+    "class_balance_train_high": 0.5012531328320802
+  },
+  "cross_validation": {
+    "Majority baseline": {
+      "accuracy": {
+        "mean": 0.49873417721518987,
+        "std": 0.0025316455696202445
+      },
+      "precision": {
+        "mean": 0.4,
+        "std": 0.2
+      },
+      "recall": {
+        "mean": 0.8,
+        "std": 0.4
+      },
+      "f1": {
+        "mean": 0.5333333333333333,
+        "std": 0.26666666666666666
+      },
+      "roc_auc": {
+        "mean": 0.5,
+        "std": 0.0
+      }
+    },
+    "Logistic Regression": {
+      "accuracy": {
+        "mean": 0.809483122362869,
+        "std": 0.029988384732382245
+      },
+      "precision": {
+        "mean": 0.8206628701210306,
+        "std": 0.0480869442591689
+      },
+      "recall": {
+        "mean": 0.8,
+        "std": 0.05400617248673215
+      },
+      "f1": {
+        "mean": 0.8078441346687121,
+        "std": 0.029804204245512878
+      },
+      "roc_auc": {
+        "mean": 0.8484722222222222,
+        "std": 0.03853474277531554
+      }
+    },
+    "Random Forest": {
+      "accuracy": {
+        "mean": 0.8111603375527425,
+        "std": 0.026716612715768476
+      },
+      "precision": {
+        "mean": 0.8229937041795535,
+        "std": 0.04449634678355772
+      },
+      "recall": {
+        "mean": 0.8,
+        "std": 0.05400617248673215
+      },
+      "f1": {
+        "mean": 0.8090732414792142,
+        "std": 0.027987519887240714
+      },
+      "roc_auc": {
+        "mean": 0.8598301282051282,
+        "std": 0.032111732150237264
+      }
+    },
+    "Gradient Boosting": {
+      "accuracy": {
+        "mean": 0.7928059071729957,
+        "std": 0.02506899539428873
+      },
+      "precision": {
+        "mean": 0.7940642434182067,
+        "std": 0.04358120042410394
+      },
+      "recall": {
+        "mean": 0.7983333333333333,
+        "std": 0.050387388192769896
+      },
+      "f1": {
+        "mean": 0.794115600273944,
+        "std": 0.025043006026841785
+      },
+      "roc_auc": {
+        "mean": 0.8642478632478634,
+        "std": 0.0326748207781113
+      }
+    }
+  },
+  "best_model": "Gradient Boosting",
+  "test": {
+    "accuracy": 0.76,
+    "precision": 0.782608695652174,
+    "recall": 0.72,
+    "f1": 0.75,
+    "roc_auc": 0.8603999999999999,
+    "n_test": 100,
+    "positives_in_test": 50,
+    "latency_ms_per_post": 0.037526469999988876
+  },
+  "permutation_importance_auc": {
+    "Category": 0.26615999999999995,
+    "Type": 0.11715999999999996,
+    "Post Month": 0.042906666666666614,
+    "Post Weekday": 0.007673333333333277,
+    "Paid": 0.004506666666666618,
+    "Post Hour": -0.012746666666666713
+  },
+  "ablation_cv_auc": {
+    "without Paid": 0.8606169871794873,
+    "without Type": 0.7818392094017094,
+    "without Post Hour": 0.8667873931623932
+  },
+  "target_study_cv_auc": {
+    "Total interactions (count)": 0.6585267094017093,
+    "Lifetime engaged users (count)": 0.7886495726495728,
+    "Lifetime post reach (count)": 0.7419000026057953,
+    "Engaged users / reach (rate)": 0.7292745726495727,
+    "Interactions / reach (rate, chosen)": 0.8642478632478634
+  }
+}

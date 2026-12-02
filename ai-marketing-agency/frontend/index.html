@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MarketMind – AI Marketing Agency</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <!-- Auth screen -->
+  <section id="auth" class="auth hidden">
+    <div class="auth-card">
+      <div class="logo">Market<span>Mind</span></div>
+      <p class="muted">Your AI marketing agency — بالعربي والإنجليزي</p>
+      <div class="tabs">
+        <button data-auth="login" class="active">Log in</button>
+        <button data-auth="register">Create account</button>
+      </div>
+      <form id="authForm">
+        <label class="reg-only hidden">Full name<input name="full_name" minlength="2"></label>
+        <label>Email<input name="email" type="email" required></label>
+        <label>Password<input name="password" type="password" minlength="8" required></label>
+        <button class="primary" type="submit" id="authBtn">Log in</button>
+        <p class="error" id="authErr"></p>
+      </form>
+      <p class="muted small">Demo: owner@example.com / Demo@1234</p>
+    </div>
+  </section>
+
+  <!-- App shell -->
+  <div id="app" class="shell hidden">
+    <aside class="sidebar">
+      <div class="logo">Market<span>Mind</span></div>
+      <label class="small muted">Active brand
+        <select id="brandSelect"></select>
+      </label>
+      <nav>
+        <a data-view="dashboard">📊 Dashboard</a>
+        <a data-view="studio">✍️ Content Studio</a>
+        <a data-view="predictor">🎯 Engagement Predictor</a>
+        <a data-view="planner">🗓️ Campaign Planner</a>
+        <a data-view="library">📚 Content Library</a>
+        <a data-view="brands">🏷️ Brand Profiles</a>
+        <a data-view="admin" class="admin-only hidden">🛡️ Admin Panel</a>
+      </nav>
+      <div class="user-box"><span id="userName"></span><button id="logoutBtn" class="link">Log out</button></div>
+    </aside>
+    <main id="main"></main>
+  </div>
+  <div id="toast" class="toast hidden"></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>
